@@ -1,8 +1,11 @@
 package sistema_de_gestion_de_inventario_de_tienda;
 
+import java.util.ArrayList;
 import java.util.Scanner;
+import sistema_de_gestion_de_inventario_de_tienda.tienda.cliente.Cliente;
 import sistema_de_gestion_de_inventario_de_tienda.tienda.gestion.Gestion;
 import sistema_de_gestion_de_inventario_de_tienda.tienda.producto.Producto;
+
 
 public class Sistema_de_gestion_de_inventario_de_tienda {
 
@@ -49,18 +52,77 @@ public class Sistema_de_gestion_de_inventario_de_tienda {
                     String categoria = scanner.next();
                     
                     //Crear producto
-                    Producto nuevoProducto = new Producto(codigo,nombre,precio,cantidadStock,categoria);
-                    
+                    Producto nuevoProducto = new Producto(codigo,nombre,precio,cantidadStock,categoria);                   
                     //Registrar o guardar nuevo producto
                     gestion.registrarProducto(nuevoProducto);
-                    System.out.println("Producto registrado correctamente\n");
+                    System.out.println("Producto registrado correctamente\n Regresando al menu.");
                     break;
                     
                 case 2:
                     System.out.println("Opcion 2: Registrar Cliente");
-                    break;                    
+                    System.out.println("Ingrese id/rut del cliente: ");
+                    String id = scanner.next();                    
+                    scanner.nextLine(); // Limpia el buffer después de next()
+
+                    System.out.println("Ingrese nombre del cliente: ");                    
+                    String nombreCli = scanner.nextLine();
+                    
+                    System.out.println("Ingrese Correo Electronico: "); 
+                    String correo = scanner.next();
+                    scanner.nextLine(); // Limpia el buffer después de next()
+
+                    System.out.println("Ingrese Fono del cliente: ");                     
+                    String telefono = scanner.nextLine();
+                    
+                    System.out.println("Ingrese direccion del cliente: ");                    
+                    String direccion = scanner.nextLine();
+                    
+                    //crear cliente
+                    Cliente nuevoCliente = new Cliente(id,nombreCli,correo,telefono,direccion);
+                    //registrar o guardar nuevo cliente
+                    gestion.registrarCliente(nuevoCliente);
+                    System.out.println("Cliente registrado correctamente\n Regresando al menu.");
+                    break; 
+                    
                 case 3:
                     System.out.println("Opcion 3: Crear Venta");
+                    String codigoVenta = gestion.generarCodigoVenta();
+                    System.out.println("Codigo de venta: " + codigoVenta);  
+
+                    Cliente cliente = null; //Puede ser null si el cliente no está registrado
+                    System.out.println("¿El cliente esta registrado?");
+                    System.out.println("1. Si");
+                    System.out.println("2. No");
+                    int opcionCliente = scanner.nextInt();
+                    scanner.nextLine(); //No olvidar limpiar el buffer.
+                    
+                    if(opcionCliente == 1){
+                        //Mostrar clientes disponibles
+                        System.out.println("Clientes registrados:");
+                        for (Cliente c : gestion.getListaClientes()) {
+                            System.out.println("- "+c.getId()+" "+c.getNombre());
+                        }
+                        //Seleccionar cliente.
+                        System.out.println("Ingrese ID/Rut del Cliente: ");
+                        String idCliente = scanner.nextLine();
+                        for (Cliente c : gestion.getListaClientes()){
+                            if (c.getId().equals(idCliente)){
+                                cliente = c;
+                                break;
+                            }
+                        }
+                        if (cliente==null){
+                            System.out.println("Cliente no registrado, La venta será sin cliente");
+                        }
+                    }
+                            
+                    
+System.out.println();
+ArrayList<Producto> productos;
+double montoTotal;
+String medioPago;
+String numeroTransaccion; //Solo para pagos bancarios                    
+                    
                     break; 
                 case 4:
                     System.out.println("Opcion 4: Mostrar Productos");

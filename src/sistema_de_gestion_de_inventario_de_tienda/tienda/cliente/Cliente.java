@@ -6,14 +6,14 @@ package sistema_de_gestion_de_inventario_de_tienda.tienda.cliente;
 
 public class Cliente {
     private String id;
-    private String nombre;
+    private String nombreCli;
     private String correo;
     private String telefono;
     private String direccion;
 
     public Cliente(String id, String nombre, String correo, String telefono, String direccion) {
         this.id = id;
-        this.nombre = nombre;
+        this.nombreCli = nombreCli;
         this.correo = correo;
         this.telefono = telefono;
         this.direccion = direccion;
@@ -28,11 +28,11 @@ public class Cliente {
     }
 
     public String getNombre() {
-        return nombre;
+        return nombreCli;
     }
 
     public void setNombre(String nombre) {
-        this.nombre = nombre;
+        this.nombreCli = nombreCli;
     }
 
     public String getCorreo() {

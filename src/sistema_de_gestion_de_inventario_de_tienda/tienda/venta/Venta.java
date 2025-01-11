@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package sistema_de_gestion_de_inventario_de_tienda.tienda.venta;
 
 import java.util.ArrayList;
@@ -10,17 +6,19 @@ import sistema_de_gestion_de_inventario_de_tienda.tienda.producto.Producto;
 
 public class Venta {
     private String codigoVenta;
-    private Cliente cliente;
+    private Cliente cliente; //Puede ser null si el cliente no está registrado
     private ArrayList<Producto> productos;
     private double montoTotal;
     private String medioPago;
+    private String numeroTransaccion; //Solo para pagos bancarios
 
-    public Venta(String codigoVenta, Cliente cliente, ArrayList<Producto> productos, double montoTotal, String medioPago) {
+    public Venta(String codigoVenta, Cliente cliente, ArrayList<Producto> productos, double montoTotal, String medioPago, String numeroTransaccion) {
         this.codigoVenta = codigoVenta;
         this.cliente = cliente;
         this.productos = productos;
         this.montoTotal = montoTotal;
         this.medioPago = medioPago;
+        this.numeroTransaccion = numeroTransaccion;
     }
 
     public String getCodigoVenta() {
@@ -62,6 +60,16 @@ public class Venta {
     public void setMedioPago(String medioPago) {
         this.medioPago = medioPago;
     }
+
+    public String getNumeroTransaccion() {
+        return numeroTransaccion;
+    }
+
+    public void setNumeroTransaccion(String numeroTransaccion) {
+        this.numeroTransaccion = numeroTransaccion;
+    }
+
+    
 
     
     

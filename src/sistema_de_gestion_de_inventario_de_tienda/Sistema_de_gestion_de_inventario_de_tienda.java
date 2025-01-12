@@ -86,9 +86,10 @@ public class Sistema_de_gestion_de_inventario_de_tienda {
                     
                 case 3:
                     System.out.println("Opcion 3: Crear Venta");
+                    //Generar código de venta.
                     String codigoVenta = gestion.generarCodigoVenta();
                     System.out.println("Codigo de venta: " + codigoVenta);  
-
+                    //Seleccionar cliente.
                     Cliente cliente = null; //Puede ser null si el cliente no está registrado
                     System.out.println("¿El cliente esta registrado?");
                     System.out.println("1. Si");
@@ -97,7 +98,7 @@ public class Sistema_de_gestion_de_inventario_de_tienda {
                     scanner.nextLine(); //No olvidar limpiar el buffer.
                     
                     if(opcionCliente == 1){
-                        //Mostrar clientes disponibles
+                        //Mostrar clientes disponibles.
                         System.out.println("Clientes registrados:");
                         for (Cliente c : gestion.getListaClientes()) {
                             System.out.println("- "+c.getId()+" "+c.getNombre());
@@ -115,13 +116,22 @@ public class Sistema_de_gestion_de_inventario_de_tienda {
                             System.out.println("Cliente no registrado, La venta será sin cliente");
                         }
                     }
-                            
+                    //Seleccionar productos.
+                    ArrayList<Producto> productosSeleccionados = new ArrayList<>();
+                    boolean agregarProductos = true;
+                    while (agregarProductos) {
+                        System.out.println("Productos disponibles:");
+                        for (Producto p : gestion.getListaProductos()) {
+                            System.out.println("- "+ p.getCodigo() + p.getNombre() + "(stock: " + p.getCantidadStock() +")" );
+                        }
+                    }
+                        
                     
 System.out.println();
-ArrayList<Producto> productos;
+
 double montoTotal;
 String medioPago;
-String numeroTransaccion; //Solo para pagos bancarios                    
+String numeroTransaccion;                
                     
                     break; 
                 case 4:

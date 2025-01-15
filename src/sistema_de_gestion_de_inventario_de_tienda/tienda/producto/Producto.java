@@ -1,64 +1,62 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package sistema_de_gestion_de_inventario_de_tienda.tienda.producto;
 
 public class Producto {
-    private String codigo;    
-    private String nombre;
-    private double precio;
-    private int cantidadStock;
-    private String categoria;
+    private String codigoProducto; // Identificador único del producto
+    private String nombreProducto; // Nombre del producto
+    private double precioProducto; // Precio del producto
+    private int stockDisponible;   // Cantidad disponible en inventario
+    private String categoriaProducto; // Categoría del producto
     
-    public Producto(String codigo, String nombre, double precio, int cantidadStock, String categoria) {
-        this.codigo = codigo;
-        this.nombre = nombre;
-        this.precio = precio;
-        this.cantidadStock = cantidadStock;
-        this.categoria = categoria;
+    public Producto(String codigoProducto, String nombreProducto, double precioProducto, int stockDisponible, String categoriaProducto) {
+        this.codigoProducto = codigoProducto;
+        this.nombreProducto = nombreProducto;
+        this.precioProducto = precioProducto;
+        this.stockDisponible = stockDisponible;
+        this.categoriaProducto = categoriaProducto;
     }
 
-    public String getCodigo() {
-        return codigo;
+    // Getter y Setter para código del producto
+    public String getCodigoProducto() {
+        return codigoProducto;
     }
 
-    public void setCodigo(String codigo) {
-        this.codigo = codigo;
+    public void setCodigoProducto(String codigoProducto) {
+        this.codigoProducto = codigoProducto;
     }
 
-    public String getNombre() {
-        return nombre;
+    // Getter y Setter para nombre del producto
+    public String getNombreProducto() {
+        return nombreProducto;
     }
 
-    public void setNombre(String nombre) {
-        this.nombre = nombre;
+    public void setNombreProducto(String nombreProducto) {
+        this.nombreProducto = nombreProducto;
     }
 
-    public double getPrecio() {
-        return precio;
+    // Getter y Setter para precio del producto
+    public double getPrecioProducto() {
+        return precioProducto;
     }
 
-    public void setPrecio(double precio) {
-        this.precio = precio;
+    public void setPrecioProducto(double precioProducto) {
+        this.precioProducto = precioProducto;
     }
 
-    public int getCantidadStock() {
-        return cantidadStock;
+    // Getter y Setter para stock disponible
+    public int getStockDisponible() {
+        return stockDisponible;
     }
 
-    public void setCantidadStock(int cantidadStock) {
-        this.cantidadStock = cantidadStock;
+    public void setStockDisponible(int stockDisponible) {
+        this.stockDisponible = stockDisponible;
     }
 
-    public String getCategoria() {
-        return categoria;
+    // Getter y Setter para categoría del producto
+    public String getCategoriaProducto() {
+        return categoriaProducto;
     }
 
-    public void setCategoria(String categoria) {
-        this.categoria = categoria;
+    public void setCategoriaProducto(String categoriaProducto) {
+        this.categoriaProducto = categoriaProducto;
     }
-
-    
 }
-

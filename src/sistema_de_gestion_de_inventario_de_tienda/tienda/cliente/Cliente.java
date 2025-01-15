@@ -1,63 +1,60 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package sistema_de_gestion_de_inventario_de_tienda.tienda.cliente;
 
 public class Cliente {
-    private String id;
-    private String nombreCli;
-    private String correo;
-    private String telefono;
-    private String direccion;
+    private String idCliente; // Identificador único del cliente
+    private String nombreCliente; // Nombre completo del cliente
+    private String correoCliente; // Correo electrónico del cliente
+    private String telefonoCliente; // Teléfono del cliente
+    private String direccionCliente; // Dirección del cliente
 
-    public Cliente(String id, String nombre, String correo, String telefono, String direccion) {
-        this.id = id;
-        this.nombreCli = nombreCli;
-        this.correo = correo;
-        this.telefono = telefono;
-        this.direccion = direccion;
+    // Constructor para inicializar los atributos
+    public Cliente(String idCliente, String nombreCliente, String correoCliente, String telefonoCliente, String direccionCliente) {
+        this.idCliente = idCliente;
+        this.nombreCliente = nombreCliente;
+        this.correoCliente = correoCliente;
+        this.telefonoCliente = telefonoCliente;
+        this.direccionCliente = direccionCliente;
     }
 
-    public String getId() {
-        return id;
+    // Métodos getters y setters para acceder y modificar los atributos
+
+    public String getIdCliente() {
+        return idCliente;
     }
 
-    public void setId(String id) {
-        this.id = id;
+    public void setIdCliente(String idCliente) {
+        this.idCliente = idCliente;
     }
 
-    public String getNombre() {
-        return nombreCli;
+    public String getNombreCliente() {
+        return nombreCliente;
     }
 
-    public void setNombre(String nombre) {
-        this.nombreCli = nombreCli;
+    public void setNombreCliente(String nombreCliente) {
+        this.nombreCliente = nombreCliente;
     }
 
-    public String getCorreo() {
-        return correo;
+    public String getCorreoCliente() {
+        return correoCliente;
     }
 
-    public void setCorreo(String correo) {
-        this.correo = correo;
+    public void setCorreoCliente(String correoCliente) {
+        this.correoCliente = correoCliente;
     }
 
-    public String getTelefono() {
-        return telefono;
+    public String getTelefonoCliente() {
+        return telefonoCliente;
     }
 
-    public void setTelefono(String telefono) {
-        this.telefono = telefono;
+    public void setTelefonoCliente(String telefonoCliente) {
+        this.telefonoCliente = telefonoCliente;
     }
 
-    public String getDireccion() {
-        return direccion;
+    public String getDireccionCliente() {
+        return direccionCliente;
     }
 
-    public void setDireccion(String direccion) {
-        this.direccion = direccion;
+    public void setDireccionCliente(String direccionCliente) {
+        this.direccionCliente = direccionCliente;
     }
-    
-    
 }

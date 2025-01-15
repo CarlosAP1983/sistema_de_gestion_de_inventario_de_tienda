@@ -5,21 +5,24 @@ import sistema_de_gestion_de_inventario_de_tienda.tienda.cliente.Cliente;
 import sistema_de_gestion_de_inventario_de_tienda.tienda.producto.Producto;
 
 public class Venta {
-    private String codigoVenta;
-    private Cliente cliente; //Puede ser null si el cliente no está registrado
-    private ArrayList<Producto> productos;
-    private double montoTotal;
-    private String medioPago;
-    private String numeroTransaccion; //Solo para pagos bancarios
+    private String codigoVenta; // Identificador único de la venta
+    private Cliente clienteVenta; // Cliente que realiza la venta
+    private ArrayList<Producto> productosVendidos; // Lista de productos en la venta
+    private double totalVenta; // Monto total de la venta
+    private String metodoPago; // Método de pago utilizado
+    private String numeroTransaccionBancaria; // Número de transacción bancaria (opcional)
 
-    public Venta(String codigoVenta, Cliente cliente, ArrayList<Producto> productos, double montoTotal, String medioPago, String numeroTransaccion) {
+    // Constructor para inicializar la venta
+    public Venta(String codigoVenta, Cliente clienteVenta, ArrayList<Producto> productosVendidos, double totalVenta, String metodoPago, String numeroTransaccionBancaria) {
         this.codigoVenta = codigoVenta;
-        this.cliente = cliente;
-        this.productos = productos;
-        this.montoTotal = montoTotal;
-        this.medioPago = medioPago;
-        this.numeroTransaccion = numeroTransaccion;
+        this.clienteVenta = clienteVenta;
+        this.productosVendidos = productosVendidos;
+        this.totalVenta = totalVenta;
+        this.metodoPago = metodoPago;
+        this.numeroTransaccionBancaria = numeroTransaccionBancaria;
     }
+
+    // Métodos getter y setter para cada atributo
 
     public String getCodigoVenta() {
         return codigoVenta;
@@ -29,48 +32,43 @@ public class Venta {
         this.codigoVenta = codigoVenta;
     }
 
-    public Cliente getCliente() {
-        return cliente;
+    public Cliente getClienteVenta() {
+        return clienteVenta;
     }
 
-    public void setCliente(Cliente cliente) {
-        this.cliente = cliente;
+    public void setClienteVenta(Cliente clienteVenta) {
+        this.clienteVenta = clienteVenta;
     }
 
-    public ArrayList<Producto> getProductos() {
-        return productos;
+    public ArrayList<Producto> getProductosVendidos() {
+        return productosVendidos;
     }
 
-    public void setProductos(ArrayList<Producto> productos) {
-        this.productos = productos;
+    public void setProductosVendidos(ArrayList<Producto> productosVendidos) {
+        this.productosVendidos = productosVendidos;
     }
 
-    public double getMontoTotal() {
-        return montoTotal;
+    public double getTotalVenta() {
+        return totalVenta;
     }
 
-    public void setMontoTotal(double montoTotal) {
-        this.montoTotal = montoTotal;
+    public void setTotalVenta(double totalVenta) {
+        this.totalVenta = totalVenta;
     }
 
-    public String getMedioPago() {
-        return medioPago;
+    public String getMetodoPago() {
+        return metodoPago;
     }
 
-    public void setMedioPago(String medioPago) {
-        this.medioPago = medioPago;
+    public void setMetodoPago(String metodoPago) {
+        this.metodoPago = metodoPago;
     }
 
-    public String getNumeroTransaccion() {
-        return numeroTransaccion;
+    public String getNumeroTransaccionBancaria() {
+        return numeroTransaccionBancaria;
     }
 
-    public void setNumeroTransaccion(String numeroTransaccion) {
-        this.numeroTransaccion = numeroTransaccion;
+    public void setNumeroTransaccionBancaria(String numeroTransaccionBancaria) {
+        this.numeroTransaccionBancaria = numeroTransaccionBancaria;
     }
-
-    
-
-    
-    
 }

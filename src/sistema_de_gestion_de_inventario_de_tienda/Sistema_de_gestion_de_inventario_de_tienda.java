@@ -54,7 +54,7 @@ public class Sistema_de_gestion_de_inventario_de_tienda {
                     //Crear producto
                     Producto nuevoProducto = new Producto(codigo,nombre,precio,cantidadStock,categoria);                   
                     //Registrar o guardar nuevo producto
-                    gestion.registrarProducto(nuevoProducto);
+                    gestion.agregarProducto(nuevoProducto);
                     System.out.println("Producto registrado correctamente\n Regresando al menu.");
                     break;
                     
@@ -80,7 +80,7 @@ public class Sistema_de_gestion_de_inventario_de_tienda {
                     //crear cliente
                     Cliente nuevoCliente = new Cliente(id,nombreCli,correo,telefono,direccion);
                     //registrar o guardar nuevo cliente
-                    gestion.registrarCliente(nuevoCliente);
+                    gestion.agregarCliente(nuevoCliente);
                     System.out.println("Cliente registrado correctamente\n Regresando al menu.");
                     break; 
                     
@@ -100,14 +100,14 @@ public class Sistema_de_gestion_de_inventario_de_tienda {
                     if(opcionCliente == 1){
                         //Mostrar clientes disponibles.
                         System.out.println("Clientes registrados:");
-                        for (Cliente c : gestion.getListaClientes()) {
-                            System.out.println("- "+c.getId()+" "+c.getNombre());
+                        for (Cliente c : gestion.getClientes()) {
+                            System.out.println("- "+c.getIdCliente()+" "+c.getNombreCliente());
                         }
                         //Seleccionar cliente.
                         System.out.println("Ingrese ID/Rut del Cliente: ");
                         String idCliente = scanner.nextLine();
-                        for (Cliente c : gestion.getListaClientes()){
-                            if (c.getId().equals(idCliente)){
+                        for (Cliente c : gestion.getClientes()){
+                            if (c.getIdCliente().equals(idCliente)){
                                 cliente = c;
                                 break;
                             }
@@ -121,8 +121,33 @@ public class Sistema_de_gestion_de_inventario_de_tienda {
                     boolean agregarProductos = true;
                     while (agregarProductos) {
                         System.out.println("Productos disponibles:");
-                        for (Producto p : gestion.getListaProductos()) {
-                            System.out.println("- "+ p.getCodigo() + p.getNombre() + "(stock: " + p.getCantidadStock() +")" );
+                        for (Producto p : gestion.getProductos()) {
+                            System.out.println("- "+ p.getCodigoProducto()+ p.getNombreProducto()+ "(stock: " + p.getStockDisponible()+")" );
+                        }
+                    }
+                    
+                    System.out.println("Ingrese el codigo del producto a añadir: ");
+                    String codigoProducto = scanner.nextLine();
+                    Producto productoSeleccionado = null;
+                    
+                    for (Producto p:gestion.getProductos()){
+                        if(p.getCodigoProducto().equals(codigoProducto)){
+                            productoSeleccionado = p;
+                            break;
+                        }
+                    }
+                    
+                    if (productoSeleccionado !=null) {
+                        System.out.println("Ingrese la cantidad: ");
+                        int cantidad = scanner.nextInt();
+                        scanner.nextLine();//limpiiiar el buffer
+                        
+                        if (cantidad > productoSeleccionado.getStockDisponible()) {
+                            System.out.println("Stock insuficiente.");
+                        }else{
+                            //descontar stock
+                            productoSeleccionado.setStockDisponible(productoSeleccionado.getStockDisponible()-cantidad);
+                            productosSeleccionados.add(productoSeleccionado);
                         }
                     }
                         

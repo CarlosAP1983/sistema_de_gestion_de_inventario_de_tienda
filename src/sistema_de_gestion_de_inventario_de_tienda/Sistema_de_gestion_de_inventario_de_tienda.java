@@ -150,13 +150,7 @@ public class Sistema_de_gestion_de_inventario_de_tienda {
                             productosSeleccionados.add(productoSeleccionado);
                         }
                     }
-                        
-                    
-System.out.println();
-
-double montoTotal;
-String medioPago;
-String numeroTransaccion;                
+                                      
                     
                     break; 
                 case 4:
